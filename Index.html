@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio Digital - Pizza Clci</title>
+  <style>
+    :root {
+      --bg: #120f0e;
+      --card: #1f1917;
+      --text: #fbf6f2;
+      --muted: #c9b9b0;
+      --accent: #e03e2f;
+      --accent-dark: #c22d20;
+      --gold: #f59e0b;
+      --whatsapp: #22c55e;
+      --border: #3a2d28;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top, rgba(224, 62, 47, 0.14), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      padding-bottom: 104px;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 2px solid rgba(245, 158, 11, 0.35);
+      padding: 34px 18px;
+      text-align: center;
+      background-color: #1c1310;
+      background-image:
+        linear-gradient(180deg, rgba(18, 12, 10, 0.72) 0%, rgba(18, 12, 10, 0.9) 100%),
+        var(--header-bg, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='320' viewBox='0 0 800 320'%3E%3Crect width='800' height='320' fill='%23271914'/%3E%3Ccircle cx='140' cy='160' r='110' fill='%23e03e2f' fill-opacity='0.22'/%3E%3Ccircle cx='660' cy='120' r='130' fill='%23f59e0b' fill-opacity='0.18'/%3E%3Cpath d='M0 265 Q200 225 400 265 T800 255 L800 320 L0 320 Z' fill='%23120c0a' fill-opacity='0.75'/%3E%3C/svg%3E"));
+      background-size: cover;
+      background-position: center;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    header p {
+      color: #f3e4da;
+      font-size: 0.94rem;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, var(--accent), #d97706);
+      color: #fff;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .menu-item {
+      background: linear-gradient(180deg, rgba(38, 29, 25, 0.95), rgba(27, 21, 19, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-thumb {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 11px;
+      flex-shrink: 0;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: #2b201c;
+    }
+
+    .item-info {
+      min-width: 0;
+    }
+
+    .item-info h3 {
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+      color: #fff7ed;
+    }
+
+    .item-info p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #fbbf24;
+      font-size: 0.96rem;
+    }
+
+    .btn-add {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-add:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Barra fixa do carrinho */
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(24, 18, 16, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .cart-summary {
+      font-size: 0.9rem;
+    }
+
+    .cart-summary strong {
+      display: block;
+      font-size: 1.04rem;
+      color: #4ade80;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    /* Modal do carrinho */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 600px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 16px 16px 0 0;
+      padding: 20px;
+      border-top: 2px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-controls button {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .field {
+      margin-top: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.92rem;
+    }
+
+    .btn-send {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      background: var(--whatsapp);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header id="storeHeader">
+    <h1 id="storeName">Pizza Clci</h1>
+    <p id="storeSubtitle">Peça rápido pelo cardápio e envie direto no WhatsApp</p>
+    <span class="badge" id="storeHours">Aberto das 18h às 23h30</span>
+  </header>
+
+  <main class="container">
+    <div class="tabs" id="categoryTabs"></div>
+    <div id="menuList"></div>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-summary">
+      <span id="cartCount">0 itens no pedido</span>
+      <strong id="cartTotal">R$ 0,00</strong>
+    </div>
+    <button class="btn-whatsapp" onclick="openCart()">Ver Pedido</button>
+  </div>
+
+  <!-- Modal de finalização -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Seu Pedido</h2>
+        <button class="close-btn" onclick="closeCart()">Fechar</button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="field">
+        <label for="customerName">Seu nome</label>
+        <input id="customerName" type="text" placeholder="Ex.: João" />
+      </div>
+
+      <div class="field">
+        <label for="customerAddress">Endereço / Retirada</label>
+        <input id="customerAddress" type="text" placeholder="Rua, número e bairro (ou Retirar no local)" />
+      </div>
+
+      <div class="field">
+        <label for="customerNotes">Observações (opcional)</label>
+        <textarea id="customerNotes" rows="2" placeholder="Ex.: sem cebola, troco para R$ 100"></textarea>
+      </div>
+
+      <button class="btn-send" onclick="sendToWhatsApp()">Enviar Pedido no WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    // ================================
+    // CONFIGURAÇÃO DA LOJA (EDITE AQUI)
+    // ================================
+    const STORE_CONFIG = {
+      name: "Pizza Clci",
+      subtitle: "Pizzas artesanais e entrega rápida",
+      hours: "Terça a Domingo • 18h às 23h30",
+      whatsapp: "5517999999999",
+      bannerImg: "img/fundo-restaurante.jpg"
+    };
+
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        category: "Tradicionais",
+        name: "Mussarela",
+        desc: "Molho de tomate da casa, mussarela e orégano.",
+        price: 42.00,
+        img: "img/mussarela.jpg"
+      },
+      {
+        id: 2,
+        category: "Tradicionais",
+        name: "Calabresa",
+        desc: "Mussarela, calabresa fatiada, cebola e orégano.",
+        price: 45.00,
+        img: "img/calabresa.jpg"
+      },
+      {
+        id: 3,
+        category: "Especiais",
+        name: "Frango com Catupiry",
+        desc: "Frango desfiado temperado, mussarela e catupiry cremoso.",
+        price: 52.00,
+        img: "img/frango-catupiry.jpg"
+      },
+      {
+        id: 4,
+        category: "Especiais",
+        name: "Portuguesa",
+        desc: "Presunto, mussarela, ovo, cebola, ervilha e azeitona.",
+        price: 54.00,
+        img: "img/portuguesa.jpg"
+      },
+      {
+        id: 5,
+        category: "Bebidas",
+        name: "Coca-Cola 2L",
+        desc: "Gelada.",
+        price: 14.00,
+        img: "img/coca-2l.jpg"
+      },
+      {
+        id: 6,
+        category: "Bebidas",
+        name: "Guaraná 2L",
+        desc: "Gelado.",
+        price: 12.00,
+        img: "img/guarana-2l.jpg"
+      }
+    ];
+
+    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <rect width="160" height="160" rx="16" fill="#2b201c"/>
+        <circle cx="80" cy="80" r="46" fill="#f59e0b" opacity="0.24"/>
+        <text x="80" y="87" text-anchor="middle" fill="#e7d6c9" font-family="sans-serif" font-size="14">Sem foto</text>
+      </svg>
+    `);
+
+    // ================================
+    // LÓGICA DO CARDÁPIO
+    // ================================
+    document.getElementById("storeName").textContent = STORE_CONFIG.name;
+    document.getElementById("storeSubtitle").textContent = STORE_CONFIG.subtitle;
+    document.getElementById("storeHours").textContent = STORE_CONFIG.hours;
+
+    if (STORE_CONFIG.bannerImg) {
+      const headerEl = document.getElementById("storeHeader");
+      const probe = new Image();
+      probe.onload = () => {
+        headerEl.style.backgroundImage =
+          `linear-gradient(180deg, rgba(18, 12, 10, 0.72) 0%, rgba(18, 12, 10, 0.9) 100%), url("${STORE_CONFIG.bannerImg}")`;
+      };
+      probe.src = STORE_CONFIG.bannerImg;
+    }
+
+    const categories = ["Todas", ...new Set(MENU_ITEMS.map(item => item.category))];
+    let activeCategory = "Todas";
+    let cart = {};
+
+    function formatBRL(value) {
+      return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("categoryTabs");
+      tabsEl.innerHTML = categories.map(cat => `
+        <button class="tab ${cat === activeCategory ? "active" : ""}" onclick="setCategory('${cat}')">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const menuEl = document.getElementById("menuList");
+      const filtered = activeCategory === "Todas"
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.category === activeCategory);
+
+      menuEl.innerHTML = filtered.map(item => `
+        <div class="menu-item">
+          <div class="item-left">
+            <img
+              class="menu-thumb"
+              src="${item.img || FALLBACK_IMG}"
+              alt="${item.name}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+            />
+            <div class="item-info">
+              <h3>${item.name}</h3>
+              <p>${item.desc}</p>
+              <div class="price">${formatBRL(item.price)}</div>
+            </div>
+          </div>
+          <button class="btn-add" onclick="addToCart(${item.id})">Adicionar</button>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartBar();
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartBar();
+      renderCartModal();
+    }
+
+    function getCartTotals() {
+      let totalItems = 0;
+      let totalPrice = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = MENU_ITEMS.find(p => p.id === Number(id));
+        if (item) {
+          totalItems += qty;
+          totalPrice += item.price * qty;
+        }
+      }
+      return { totalItems, totalPrice };
+    }
+
+    function updateCartBar() {
+      const { totalItems, totalPrice } = getCartTotals();
+      document.getElementById("cartCount").textContent =
+        `${totalItems} ${totalItems === 1 ? "item" : "itens"} no pedido`;
+      document.getElementById("cartTotal").textContent = formatBRL(totalPrice);
+    }
+
+    function renderCartModal() {
+      const container = document.getElementById("cartItems");
+      const entries = Object.entries(cart);
+
+      if (entries.length === 0) {
+        container.innerHTML = `<p style="color:#c9b9b0; padding:12px 0;">Seu carrinho está vazio.</p>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(p => p.id === Number(id));
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="font-size:0.85rem; color:#c9b9b0;">${formatBRL(item.price * qty)}</div>
+            </div>
+            <div class="qty-controls">
+              <button onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${qty}</span>
+              <button onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCart() {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").classList.remove("open");
+    }
+
+    function sendToWhatsApp() {
+      const { totalItems, totalPrice } = getCartTotals();
+      if (totalItems === 0) {
+        alert("Adicione pelo menos um item ao pedido.");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim() || "Não informado";
+      const address = document.getElementById("customerAddress").value.trim() || "Não informado";
+      const notes = document.getElementById("customerNotes").value.trim();
+
+      let message = `*Novo Pedido - ${STORE_CONFIG.name}*\n\n`;
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = MENU_ITEMS.find(p => p.id === Number(id));
+        message += `• ${qty}x ${item.name} (${formatBRL(item.price * qty)})\n`;
+      }
+      message += `\n*Total:* ${formatBRL(totalPrice)}`;
+      message += `\n*Cliente:* ${name}`;
+      message += `\n*Endereço/Retirada:* ${address}`;
+      if (notes) message += `\n*Obs:* ${notes}`;
+
+      const url = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
